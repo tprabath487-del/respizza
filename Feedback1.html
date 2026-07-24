@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Hut - Feedback</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #e11936;
+            --bg-color: #0c0c0c;
+            --card-bg: #161616;
+            --input-bg: #222222;
+            --text-color: #ffffff;
+            --text-muted: #aaaaaa;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            background: rgba(12, 12, 12, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+        }
+
+        .logo img {
+            height: 50px;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            color: var(--text-color);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-icon:hover {
+            color: var(--primary-color);
+        }
+
+        /* Feedback Section Container */
+        .feedback-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 2rem;
+            background: radial-gradient(circle at top right, rgba(225, 25, 54, 0.05), transparent 60%);
+        }
+
+        .feedback-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 900px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .form-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header h1 span {
+            color: var(--primary-color);
+        }
+
+        .form-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Form Layout Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .input-group.full-width {
+            grid-column: span 3;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #eeeeee;
+            letter-spacing: 0.5px;
+        }
+
+        /* Input Styles */
+        .input-group input, 
+        .input-group textarea {
+            background-color: var(--input-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            outline: none;
+            width: 100%;
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Input Focus Glow Effects */
+        .input-group input:focus, 
+        .input-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 12px rgba(225, 25, 54, 0.25);
+            background-color: #1a1a1a;
+        }
+
+        /* Premium Submit Button */
+        .btn-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+
+        .submit-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 4px 15px rgba(225, 25, 54, 0.3);
+        }
+
+        .submit-btn i {
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: #ff2a4b;
+            box-shadow: 0 6px 22px rgba(225, 25, 54, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:hover i {
+            transform: translateX(4px) translateY(-2px);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 100px) {
+            .nav-links {
+                display: none;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0.1rem;
+            }
+            .input-group.full-width {
+                grid-column: span 0.5;
+            }
+            .feedback-card {
+                padding: 1rem 0.1rem;
+            }
+            .btn-container {
+                justify-content: center;
+            }
+            .submit-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Pizza_Hut_logo.svg" alt="Pizza Hut">
+        </div>
+        <ul class="nav-links">
+           <li><a href="index.html" target="frame2">Home</a></li>
+            <li><a href="order.html" target="frame2">Order</a></li>
+            <li><a href="Feedback1.html" target="frame2">Feed Back</a></li>
+             <li><a href="contact1.html" target="frame2">Contact</a></li>
+          
+
+        </ul>
+        <div class="cart-icon">
+           <li><a href="new.html"><i class="fa-solid fa-cart-shopping"></i></a></li>
+
+        </div>
+    </header>
+
+    <!-- Feedback Section -->
+    <main class="feedback-container">
+        <div class="feedback-card">
+            
+            <div class="form-header">
+                <h1>Feed <span>Back</span></h1>
+                <p>We value your thoughts! Tell us about your Pizza Hut experience.</p>
+            </div>
+
+            <form>
+                <div class="form-grid">
+                    <!-- First Name -->
+                    <div class="input-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" placeholder="Enter your first name" required>
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="input-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" placeholder="Enter your last name" required>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="example@gmail.com" required>
+                    </div>
+
+                    <!-- Message -->
+                    <div class="input-group full-width">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Write your valuable feedback here..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit Button Container -->
+                <div class="btn-container">
+                    <button type="submit" class="submit-btn">
+                        <span>Send Feedback</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </main>
+
+</body>
+</html>

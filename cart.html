@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Ordering System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+        }
+
+        /* Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: #000000;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-placeholder {
+            background-color: #E31837; 
+            color: white;
+            font-weight: bold;
+            font-style: italic;
+            padding: 10px 15px;
+            border-radius: 50%;
+            border: 2px solid white;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #E31837; 
+        }
+
+        .cart-icon {
+            color: #E31837;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Main Layout */
+        .container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* Product List */
+        .products-section {
+            background-color: #151515;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-details h4 {
+            font-size: 16px;
+            font-weight: 400;
+            color: #eeeeee;
+        }
+
+        .product-details .price {
+            color: #aaaaaa;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .add-btn {
+            background-color: #28a745; 
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .add-btn:hover {
+            background-color: #218838;
+        }
+
+        .add-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Cart Section */
+        .cart-section {
+            background-color: #151515;
+            padding: 30px;
+            border-radius: 10px;
+            height: fit-content;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 20px;
+        }
+
+        /* Added Items List */
+        #cart-items-container {
+            margin-bottom: 20px;
+            max-height: 350px;
+            overflow-y: auto; 
+        }
+
+        /* Animation එක */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed #333;
+            font-size: 14px;
+            animation: fadeInDown 0.3s ease-out; /* Animation එක මෙතන තියෙනවා */
+        }
+
+        .cart-item-name {
+            color: #dddddd;
+            flex: 2;
+        }
+
+        .cart-item-price {
+            color: #aaaaaa;
+            flex: 1;
+            text-align: right;
+            padding-right: 15px;
+        }
+
+        /* Remove Button in Cart */
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .remove-btn:hover {
+            color: #E31837; /* රතු පාට වෙනවා hover කරාම */
+        }
+
+        .cart-divider {
+            border: 0;
+            border-top: 2px solid #333;
+            margin-bottom: 15px;
+        }
+
+        .cart-total {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .cart-total span {
+            color: #E31837; 
+        }
+
+        @media (max-width: 10px) {
+            .container {
+                grid-template-columns:0.5fr;
+            }
+            nav ul {
+                display: none; 
+            }
+            .cart-section {
+                position: static;
+            }       
+
+    </style>
+</head>
+<body>
+
+      <!-- Header / Navigation -->
+    <header>
+        <div class="logo">
+            <!-- Replace 'logo.png' with your Pizza Hut logo path if needed -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Pizza_Hut_logo.svg" alt="Pizza Hut">
+        </div>
+        <ul class="nav-links">
+            <ul>
+                 <li><a href="index.html" target="frame2">Home</a></li>
+            <li><a href="order.html" target="frame2">Order</a></li>
+            <li><a href="Feedback1.html" target="frame2">Feed Back</a></li>
+             <li><a href="contact1.html" target="frame2">Contact</a></li>
+       
+
+            </ul>
+        </nav>
+
+        <div class="cart-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="container">
+        
+        <!-- Products List -->
+        <section class="products-section">
+            <h2>Products</h2>
+            
+            <div class="product-item">
+                <div class="product-details">
+                    <h4>Havaian PIZZA</h4>
+                    <p class="price" data-price="1899">Rs. 1899</p>
+                </div>
+                <button class="add-btn">Add</button>
+            </div>
+
+            <div class="product-item">
+                <div class="product-details">
+                    <h4>BBQ PIZZA</h4>
+                    <p class="price" data-price="2599">Rs. 2599</p>
+                </div>
+                <button class="add-btn">Add</button>
+            </div>
+
+            <div class="product-item">
+                <div class="product-details">
+                    <h4>Margarita PIZZA</h4>
+                    <p class="price" data-price="2999">Rs. 2999</p>
+                </div>
+                <button class="add-btn">Add</button>
+            </div>
+
+            <div class="product-item">
+                <div class="product-details">
+                    <h4>Meat Feast</h4>
+                    <p class="price" data-price="890">Rs. 890</p>
+                </div>
+                <button class="add-btn">Add</button>
+            </div>
+
+            <div class="product-item">
+                <div class="product-details">
+                    <h4>Double chicken delight</h4>
+                    <p class="price" data-price="1480">Rs. 1480</p>
+                </div>
+                <button class="add-btn">Add</button>
+            </div>
+
+            <div class="product-item">
+                <div class="product-details">
+                    <h4>Spicy chicken combo</h4>
+                    <p class="price" data-price="1080">Rs. 1080</p>
+                </div>
+                <button class="add-btn">Add</button>
+            </div>
+            
+        </section>
+
+        <!-- Cart Box -->
+        <aside class="cart-section">
+            <h2>Cart</h2>
+            
+            <!-- මෙතනට තමා add කරන අයිතම වැටෙන්නේ -->
+            <div id="cart-items-container">
+                <!-- මුලින්ම හිස්ව තියෙනවා -->
+            </div>
+
+            <hr class="cart-divider">
+
+            <div class="cart-total">
+                <span>Total:</span> 
+                <span id="cart-total-price">Rs. 0</span>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- JavaScript for Cart Logic -->
+    <script>
+        let currentTotal = 0;
+
+        const addButtons = document.querySelectorAll('.add-btn');
+        const totalDisplay = document.getElementById('cart-total-price');
+        const cartItemsContainer = document.getElementById('cart-items-container'); 
+
+        addButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const productElement = this.parentElement;
+                
+                // Product එකේ නම සහ මිල ගන්නවා
+                const itemName = productElement.querySelector('h4').innerText;
+                const priceElement = productElement.querySelector('.price');
+                const itemPrice = parseFloat(priceElement.getAttribute('data-price'));
+                
+                // 1. Total එක අප්ඩේට් කරනවා
+                currentTotal += itemPrice;
+                totalDisplay.innerText = `Rs. ${currentTotal}`;
+                
+                // 2. අලුත් අයිතමය Cart එකට HTML එකක් විදියට හදලා දානවා (Remove button එකත් එක්ක)
+                const newItem = document.createElement('div');
+                newItem.classList.add('cart-item');
+                newItem.innerHTML = `
+                    <span class="cart-item-name">${itemName}</span>
+                    <span class="cart-item-price">Rs. ${itemPrice}</span>
+                    <button class="remove-btn" title="Remove Item"><i class="fa-solid fa-trash"></i></button>
+                `;
+                
+                // Remove Button එක වැඩ කරන්න හදනවා
+                const removeBtn = newItem.querySelector('.remove-btn');
+                removeBtn.addEventListener('click', function() {
+                    // Total එකෙන් ගාණ අඩු කරනවා
+                    currentTotal -= itemPrice;
+                    totalDisplay.innerText = `Rs. ${currentTotal}`;
+                    
+                    // Cart එකෙන් අයිතමය අයින් කරනවා
+                    newItem.remove();
+                });
+
+                // ඒ හදපු HTML කොටස Cart එක ඇතුළට දානවා
+                cartItemsContainer.appendChild(newItem);
+                
+                // Button එක click කරාම පොඩි animation එකක් 
+                this.style.backgroundColor = '#1e7e34';
+                this.innerText = 'Added ✓';
+                setTimeout(() => {
+                    this.style.backgroundColor = '#28a745';
+                    this.innerText = 'Add';
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

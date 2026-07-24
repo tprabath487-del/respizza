@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Hut - Premium Menu</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS Variables for easy color customization */
+        :root {
+            --primary-color: #e11936; /* Pizza Hut Red */
+            --bg-color: #0c0c0c;       /* Dark Premium Background */
+            --card-bg: #161616;        /* Sleek Card Background */
+            --text-color: #ffffff;
+            --text-muted: #aaaaaa;
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            background: rgba(12, 12, 12, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo img {
+            height: 50px;
+            display: block;
+            transition: transform var(--transition);
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-color);
+        }
+
+        /* Red underline hover effect */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .cart-icon {
+            color: var(--text-color);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .cart-icon:hover {
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        /* Hero / Carousel Section */
+        .hero-section {
+            max-width: 1200px;
+            margin: 3rem auto 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .welcome-text {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .slider-container {
+            width: 100%;
+            height: 420px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Replace 'pizza-banner.jpg' with your red banner image path */
+        .slide {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Slide navigation arrows */
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .slider-arrow:hover {
+            background: var(--primary-color);
+        }
+
+        .arrow-left { left: 20px; }
+        .arrow-right { right: 20px; }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #333;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background: var(--primary-color);
+            width: 25px;
+            border-radius: 5px;
+        }
+
+        /* Menu Section & Cards */
+        .menu-section {
+            max-width: 1200px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 3.5rem;
+            letter-spacing: 1px;
+        }
+
+        .section-title span {
+            color: var(--primary-color);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hover Premium Effects */
+        .menu-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(225, 25, 54, 0.15);
+            border-color: rgba(225, 25, 54, 0.3);
+        }
+
+        .card-img-container {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.15, 1, 0.3, 1);
+        }
+
+        .menu-card:hover .card-img-container img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--text-color);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.8rem;
+            flex-grow: 1;
+        }
+
+        .card-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.85rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(225, 25, 54, 0.3);
+        }
+
+        .card-btn:hover {
+            background: #ff2a4b;
+            box-shadow: 0 6px 20px rgba(225, 25, 54, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design Adjustments */
+        @media (max-width: 100px) {
+            .nav-links {
+                display: none; /* Can be integrated into a burger menu later */
+            }
+            .slider-container {
+                height: 40px;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="logo">
+            <!-- Replace 'logo.png' with your Pizza Hut logo path if needed -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Pizza_Hut_logo.svg" alt="Pizza Hut">
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" target="frame2">Home</a></li>
+            <li><a href="order.html" target="frame2">Order</a></li>
+            <li><a href="Feedback1.html" target="frame2">Feed Back</a></li>
+             <li><a href="contact1.html" target="frame2">Contact</a></li>
+        </ul>
+        <div class="header-icons">
+            <div class="cart-icon">
+            <li><a href="new.html"><i class="fa-solid fa-cart-shopping"></i></a></li></div>
+        </div>
+    </header>
+
+    <!-- Welcome & Hero Slider Section -->
+    <section class="hero-section">
+        <div class="welcome-text">Welcome to the crust</div>
+        <div class="slider-container">
+                   <!-- Slider Image Banner -->
+            <div class="slide"></div>
+            <div class="mySlides fade">
+  <div class="numbertext">1 / 3</div>
+  <img src="font.jpg" style="width:100%">
+  <div class="text">Welcome</div>
+</div>
+
+<div class="mySlides fade">
+  <div class="numbertext">2 / 3</div>
+  <img src="disc1.png" style="width:100%">
+  <div class="text">pizza loft</div>
+</div>
+
+<div class="mySlides fade">
+  <div class="numbertext">3 / 3</div>
+  <img src="disc2.png" style="width:100%">
+  <div class="text">pizza francy</div>
+</div> 
+            <!-- Navigation Controls -->
+            <button class="slider-arrow arrow-left"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="slider-arrow arrow-right"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <!-- Dot Indicators -->
+        <div class="slider-dots">
+            <span class="dot "></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </section>
+
+    <!-- Menu Cards Section -->
+    <section class="menu-section">
+        <h2 class="section-title">Our <span>Specialties</span></h2>
+        
+        <div class="menu-grid">
+            
+            <!-- Card 1: BBQ Pizza -->
+            <div class="menu-card">
+                <div class="card-img-container">
+                    <!-- Replace with your local image path (e.g. bbq.jpg) -->
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80" alt="BBQ Pizza">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">BBQ Pizza</h3>
+                    <p class="card-desc">A delicious combination of smoky barbecue sauce, tender grilled chicken, melted mozzarella cheese, and fresh onions on a perfectly baked crust.</p>
+                    <button class="card-btn">Order Now</button>
+                </div>
+            </div>
+
+            <!-- Card 2: Margherita Pizza -->
+            <div class="menu-card">
+                <div class="card-img-container">
+                    <!-- Replace with your local image path (e.g. margherita.jpg) -->
+                    <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=500&q=80" alt="Margherita Pizza">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Margherita Pizza</h3>
+                    <p class="card-desc">A timeless classic made with rich tomato sauce, creamy mozzarella cheese, and fresh basil on a crispy, golden crust. Simple, fresh, and full of authentic flavor.</p>
+                    <button class="card-btn">Order Now</button>
+                </div>
+            </div>
+
+            <!-- Card 3: Hawaiian Pizza -->
+            <div class="menu-card">
+                <div class="card-img-container">
+                    <!-- Replace with your local image path (e.g. hawaiian.jpg) -->
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80" alt="Hawaiian Pizza">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Hawaiian Pizza</h3>
+                    <p class="card-desc">A delightful blend of savory ham, juicy pineapple, rich tomato sauce, and melted mozzarella cheese on a freshly baked crust. A sweet and savory favorite.</p>
+                    <button class="card-btn">Order Now</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>

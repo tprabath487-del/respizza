@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Hut - Contact Us</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #e11936;
+            --bg-color: #0c0c0c;
+            --card-bg: #161616;
+            --text-color: #ffffff;
+            --text-muted: #aaaaaa;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            background: rgba(12, 12, 12, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+        }
+
+        .logo img {
+            height: 50px;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            color: var(--text-color);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-icon:hover {
+            color: var(--primary-color);
+        }
+
+        /* Contact Section Container */
+        .contact-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            background: radial-gradient(circle at bottom center, rgba(225, 25, 54, 0.03), transparent 70%);
+        }
+
+        /* Center Big Logo */
+        .center-logo {
+            margin-bottom: 2.5rem;
+            animation: fadeIn 1s ease;
+        }
+
+        .center-logo img {
+            height: 110px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+        }
+
+        .page-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .page-title span {
+            color: var(--primary-color);
+        }
+
+        .tagline {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-style: italic;
+            margin-bottom: 4rem;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        /* Contact Cards Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(225, 25, 54, 0.3);
+            box-shadow: 0 20px 40px rgba(225, 25, 54, 0.08);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: rgba(225, 25, 54, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover .icon-box {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .contact-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-card a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 400;
+            transition: var(--transition);
+        }
+
+        .contact-card a:hover {
+            color: #ffffff;
+        }
+
+        /* Simple Fade In Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 100px) {
+            .nav-links {
+                display: none;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .page-title {
+                font-size: 2rem;
+            }
+            .center-logo img {
+                height: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Pizza_Hut_logo.svg" alt="Pizza Hut">
+        </div>
+        <ul class="nav-links">
+           <li><a href="index.html" target="frame2">Home</a></li>
+            <li><a href="order.html" target="frame2">Order</a></li>
+            <li><a href="Feedback1.html" target="frame2">Feed Back</a></li>
+             <li><a href="contact1.html" target="frame2">Contact</a></li>
+
+
+        </ul>
+        <div class="cart-icon">
+           <li><a href="new.html"><i class="fa-solid fa-cart-shopping"></i></a></li>
+
+        </div>
+    </header>
+
+    <!-- Contact Content Section -->
+    <main class="contact-container">
+        
+        <!-- Big Branded Center Logo -->
+         <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Pizza_Hut_logo.svg" alt="Pizza Hut">
+        </div>
+        </div>
+
+        <h1 class="page-title">Get In <span>Touch</span></h1>
+        <p class="tagline">"With you in any area of our business"</p>
+
+        <!-- Contact Cards Grid -->
+        <div class="contact-grid">
+            
+            <!-- Card 1: Phone Info -->
+            <div class="contact-card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <h3>Tell-No</h3>
+                <a href="tel:0777222233">0777 222 233</a>
+            </div>
+
+            <!-- Card 2: Email Info -->
+            <div class="contact-card">
+                <div class="icon-box">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <h3>G-mail</h3>
+                <a href="mailto:pizza@gmail.com">pizza@gmail.com</a>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

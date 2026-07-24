@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Hut - Order Now</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #e11936;
+            --bg-color: #0c0c0c;
+            --card-bg: #161616;
+            --text-color: #ffffff;
+            --text-muted: #aaaaaa;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            background: rgba(12, 12, 12, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo img {
+            height: 50px;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            color: var(--text-color);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-icon:hover {
+            color: var(--primary-color);
+        }
+
+        /* Main Split Screen Container */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 83px);
+            width: 100%;
+        }
+
+        /* Left Side Banner (Pizza Image with overlay) */
+        .left-banner {
+            flex: 1;
+            position: relative;
+            /* Replace with your local chalk/pizza background image if you want */
+            background: linear-gradient(to right, rgba(12, 12, 12, 0.1), rgba(12, 12, 12, 0.95)), 
+                        url('https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=800&q=80') no-repeat center center;
+            background-size: cover;
+        }
+
+        /* Right Side Content */
+        .right-content {
+            flex: 1.3;
+            padding: 3.5rem 4rem;
+            background-color: #0c0c0c;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title span {
+            color: var(--primary-color);
+        }
+
+        /* Menu Grid */
+        .order-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Item Card Design */
+        .order-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .order-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(225, 25, 54, 0.3);
+            box-shadow: 0 15px 30px rgba(225, 25, 54, 0.1);
+        }
+
+        .img-box {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 1.2rem;
+            border: 4px solid #222;
+            transition: var(--transition);
+        }
+
+        .order-card:hover .img-box {
+            border-color: var(--primary-color);
+            transform: scale(1.05) rotate(10deg);
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-name {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: #ffffff;
+        }
+
+        .item-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+        }
+
+        .item-price span {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+
+        /* Modern Red Order Button */
+        .order-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(225, 25, 54, 0.2);
+            margin-top: auto;
+        }
+
+        .order-btn:hover {
+            background: #ff2a4b;
+            box-shadow: 0 6px 18px rgba(225, 25, 54, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 100px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .left-banner {
+                height: 300px;
+                background: linear-gradient(to bottom, rgba(12, 12, 12, 0.1), rgba(12, 12, 12, 0.95)), 
+                            url('https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=800&q=80') no-repeat center center;
+                background-size: cover;
+            }
+            .right-content {
+                padding: 2.5rem 2rem;
+            }
+        }
+
+        @media (max-width: 100px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Pizza_Hut_logo.svg" alt="Pizza Hut">
+        </div>
+        <ul class="nav-links">
+             <li><a href="index.html" target="frame2">Home</a></li>
+            <li><a href="order.html" target="frame2">Order</a></li>
+            <li><a href="Feedback1.html" target="frame2">Feed Back</a></li>
+             <li><a href="contact1.html" target="frame2">Contact</a></li>
+            
+        </ul>
+        <div class="cart-icon">
+          <li><a href="new.html"><i class="fa-solid fa-cart-shopping"></i></a></li>
+
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <div class="main-container">
+        
+        <!-- Left Side Premium Visual -->
+        <div class="left-banner"></div>
+
+        <!-- Right Side Order Menu -->
+        <div class="right-content">
+            <h1 class="page-title">Order <span>Now</span></h1>
+            
+            <div class="order-grid">
+                
+                <!-- Item 1: Hawaiian Pizza -->
+                <div class="order-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80" alt="Hawaiian Pizza">
+                    </div>
+                    <h3 class="item-name">Hawaiian Pizza</h3>
+                    <div class="item-price"><span>Rs.</span>1899</div>
+                    <button class="order-btn">Order</button>
+                </div>
+
+                <!-- Item 2: BBQ Pizza -->
+                <div class="order-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=300&q=80" alt="BBQ Pizza">
+                    </div>
+                    <h3 class="item-name">BBQ Pizza</h3>
+                    <div class="item-price"><span>Rs.</span>2599</div>
+                    <button class="order-btn">Order</button>
+                </div>
+
+                <!-- Item 3: Margherita Pizza -->
+                <div class="order-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=300&q=80" alt="Margherita Pizza">
+                    </div>
+                    <h3 class="item-name">Margherita Pizza</h3>
+                    <div class="item-price"><span>Rs.</span>2999</div>
+                    <button class="order-btn">Order</button>
+                </div>
+
+                <!-- Item 4: Meat Feast -->
+                <div class="order-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?auto=format&fit=crop&w=300&q=80" alt="Meat Feast">
+                    </div>
+                    <h3 class="item-name">Meat Feast</h3>
+                    <div class="item-price"><span>Rs.</span>890</div>
+                    <button class="order-btn">Order</button>
+                </div>
+
+                <!-- Item 5: Double Chicken Delight -->
+                <div class="order-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=300&q=80" alt="Double Chicken Delight">
+                    </div>
+                    <h3 class="item-name">Double Chicken</h3>
+                    <div class="item-price"><span>Rs.</span>1460</div>
+                    <button class="order-btn">Order</button>
+                </div>
+
+                <!-- Item 6: Spicy Chicken Combo -->
+                <div class="order-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=300&q=80" alt="Spicy Chicken Combo">
+                    </div>
+                    <h3 class="item-name">Spicy Chicken</h3>
+                    <div class="item-price"><span>Rs.</span>1080</div>
+                    <button class="order-btn">Order</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
